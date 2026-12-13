@@ -6,7 +6,7 @@ public class Gates {
 
     public Gates(int n) { gates = new String[n]; }
 
-    /** @return the gate number. */
+    /** @return the gate number. */ 
     public int occupy(String callsign) throws InterruptedException {
         while (true) {
             int g = tryOccupy(callsign);

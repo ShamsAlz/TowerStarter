@@ -4,6 +4,7 @@ package tower;
 public class Dashboard extends Thread {
     private final Airport airport;
     private final long start = System.currentTimeMillis();
+    
 
     public Dashboard(Airport airport) { super("dashboard"); this.airport = airport; setDaemon(true); }
 
