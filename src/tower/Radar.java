@@ -3,15 +3,25 @@ package tower;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Radar tracks of the planes in or near the airport. */
 public class Radar {
-    private static final Map<String, Plane> tracks = new HashMap<>();   // one radar picture for the whole program
 
-    public void appeared(Plane p) { tracks.put(p.plan().callsign(), p); }
+    private static final Map<String, Plane> tracks = new HashMap<>();
 
-    public void gone(Plane p) {
-        // the plane is no longer our problem
+    public void appeared(Plane p) {
+        synchronized (tracks) {
+            tracks.put(p.plan().callsign(), p);
+        }
     }
 
-    public int trackCount() { return tracks.size(); }
+    public void gone(Plane p) {
+        synchronized (tracks) {
+            tracks.remove(p.plan().callsign());
+        }
+    }
+
+    public int trackCount() {
+        synchronized (tracks) {
+            return tracks.size();
+        }
+    }
 }
